@@ -1,0 +1,8 @@
+scope,measure,count,total,rate
+all_source_items,model_matches_original,923,1000,0.923
+valid_native_english_items,model_matches_original,910,987,0.9219858156028369
+valid_native_english_items,model_matches_native_english,640,987,0.6484295845997974
+valid_native_english_items,original_matches_native_english,622,987,0.630192502532928
+original_native_english_disagreements,model_follows_original,314,365,0.8602739726027397
+original_native_english_disagreements,model_follows_native_english,44,365,0.12054794520547946
+original_native_english_disagreements,model_predicts_third_label,7,365,0.019178082191780823

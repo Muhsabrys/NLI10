@@ -227,7 +227,7 @@ def model_human_confusions() -> None:
         ("mDeBERTa-v3-base", REPORTS / "HumanA_mDeBERTa_predictions" / "all_languages_with_predictions.csv"),
         ("XLM-R-large-XNLI", REPORTS / "HumanA_XLMR_large_XNLI_predictions" / "all_languages_with_predictions.csv"),
         ("MiniLMv2-L12", REPORTS / "HumanA_MiniLMv2_L12_predictions" / "all_languages_with_predictions.csv"),
-        ("DeBERTa-v3-large (EN-only)", REPORTS / "HumanA_DeBERTa_v3_large_predictions" / "all_languages_with_predictions.csv"),
+        ("DeBERTa-v3-large (EN-sup.)", REPORTS / "HumanA_DeBERTa_v3_large_predictions" / "all_languages_with_predictions.csv"),
     ]
     fig, axes = plt.subplots(2, 2, figsize=(7.2, 5.6), sharex=True, sharey=True)
     image = None
