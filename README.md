@@ -15,7 +15,7 @@ The central design distinguishes three things that are often conflated:
 - **10,000 human judgments**: one native-speaker annotation per language-item pair.
 - **Four sampling strata**: conditionality (300), intensionality (300), modality (300), and comparatives/quantifier scope (100).
 - **Two English references**: the original dataset label and an independent native-English annotation.
-- **Open-model evaluations**: prediction-level outputs for mDeBERTa-v3-base, XLM-R-large-XNLI, MiniLMv2-L12, and an English-only DeBERTa-v3-large model.
+- **Open-model evaluations**: prediction-level outputs for mDeBERTa-v3-base, XLM-R-large-XNLI, MiniLMv2-L12, and an English-supervised DeBERTa-v3-large baseline.
 
 ChatGPT and Gemini annotations are intentionally **not included** because they are not part of this study.
 
@@ -97,6 +97,18 @@ Install the packages used by the figure script and regenerate the figures with:
 ```bash
 python -m pip install -r analysis/requirements.txt
 python analysis/regenerate_figures.py
+```
+
+## Interpreting the English-supervised baseline
+
+The DeBERTa checkpoint is [`MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli`](https://huggingface.co/MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli). It was fine-tuned on MultiNLI, FEVER-NLI, ANLI, LingNLI, and WANLI, which are also the five source resources represented in NLI10. It is therefore a source-dataset-matched zero-shot transfer baseline, not an independent control for the effect of multilingual training.
+
+On the 987 items with valid native-English annotations, the model agrees with the original dataset label in **92.2%** of cases and with the native-English annotation in **64.8%**. Among the 365 cases where the two English references disagree, it follows the original label in **314 cases (86.0%)**, the native-English label in **44 (12.1%)**, and the third label in **7 (1.9%)**. This is strong source-label alignment, but it does not by itself establish exact-example memorization. Source-split provenance is required to determine whether any evaluation items appeared in the checkpoint's training split.
+
+Reproduce this audit with:
+
+```bash
+python analysis/audit_deberta_source_alignment.py
 ```
 
 ## Recommended use
