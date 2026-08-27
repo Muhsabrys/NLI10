@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: "If you use NLI10, please cite the dataset and accompanying paper."
+title: "NLI10: Translation-Induced Label Drift in Natural Language Inference"
+type: dataset
+version: 0.1.0
+date-released: 2026-08-27
+repository-code: "https://github.com/Muhsabrys/NLI10"
+authors:
+  - family-names: Abdo
+    given-names: Muhammad S.
+  - family-names: Benavides P.
+    given-names: Jose
+  - family-names: Artkaew
+    given-names: Phakphum
+  - family-names: Naske
+    given-names: Elias
+  - family-names: Shi
+    given-names: Wenchen
+  - family-names: Karkoutli
+    given-names: Hale
+  - family-names: Attala e Paiva
+    given-names: Elder Henrique
+  - family-names: Ashraf
+    given-names: Sadia
+  - family-names: Wang
+    given-names: Jinyuan
+  - family-names: Lieffers
+    given-names: Melissa
+  - family-names: Kuebler
+    given-names: Sandra
+preferred-citation:
+  type: article
+  title: "Translation-Induced Label Drift in Natural Language Inference: Evidence from Nine Languages"
+  authors:
+    - family-names: Abdo
+      given-names: Muhammad S.
+    - family-names: Benavides P.
+      given-names: Jose
+    - family-names: Artkaew
+      given-names: Phakphum
+    - family-names: Naske
+      given-names: Elias
+    - family-names: Shi
+      given-names: Wenchen
+    - family-names: Karkoutli
+      given-names: Hale
+    - family-names: Attala e Paiva
+      given-names: Elder Henrique
+    - family-names: Ashraf
+      given-names: Sadia
+    - family-names: Wang
+      given-names: Jinyuan
+    - family-names: Lieffers
+      given-names: Melissa
+    - family-names: Kuebler
+      given-names: Sandra

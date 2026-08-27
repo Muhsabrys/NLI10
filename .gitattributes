@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.csv text eol=lf -whitespace
+*.md text eol=lf
+*.py text eol=lf
+*.xlsx binary
+*.png binary
