@@ -18,6 +18,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import seaborn as sns
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,7 +36,8 @@ COLORS = {"gold": "#315C72", "english": "#C46F44"}
 def style() -> None:
     plt.rcParams.update(
         {
-            "font.family": "DejaVu Sans",
+            # Match the manuscript's EMNLP/ACL typography exactly.
+            "font.family": "Times New Roman",
             "font.size": 9,
             "axes.titlesize": 10,
             "axes.labelsize": 9,
@@ -142,16 +144,30 @@ def per_label_recall() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.45), sharey=True)
     for ax, data, title in zip(axes, metrics, titles):
         values = data[[f"recall_{label}" for label in CLASS_ORDER]].to_numpy()
-        image = ax.imshow(values, vmin=0.4, vmax=0.8, cmap="YlGnBu", aspect="auto")
-        annotate_heatmap(ax, values)
-        ax.set_xticks(range(3), ["E", "N", "C"])
-        ax.set_yticks(range(9), LANG_LABELS)
+        sns.heatmap(
+            values,
+            ax=ax,
+            annot=True,
+            fmt=".2f",
+            cmap="YlGnBu",
+            cbar=ax is axes[1],
+            cbar_kws={
+                "label": "Per-label recall",
+                "fraction": 0.045,
+                "pad": 0.05,
+            },
+            xticklabels=["E", "N", "C"],
+            yticklabels=LANG_LABELS,
+            vmin=0.4,
+            vmax=0.8,
+            annot_kws={"fontsize": 7.2},
+        )
         ax.set_xlabel("Source relation")
         ax.set_title(title)
+        ax.tick_params(axis="y", labelrotation=0)
     axes[0].set_ylabel("Translation language")
-    colorbar = fig.colorbar(image, ax=axes, fraction=0.025, pad=0.03)
-    colorbar.set_label("Recall")
-    fig.tight_layout(rect=(0, 0, 0.93, 1))
+    axes[1].set_ylabel("")
+    fig.tight_layout()
     fig.savefig(OUT / "updated_per_label_recall.png", bbox_inches="tight")
     plt.close(fig)
 
@@ -162,19 +178,34 @@ def transition_matrices() -> None:
         pd.read_csv(TABLES / "transition_matrix_en_annot.csv", index_col=0).loc[CLASS_ORDER, CLASS_ORDER],
     ]
     titles = ["Original dataset label as reference", "Native-English annotation as reference"]
-    fig, axes = plt.subplots(1, 2, figsize=(7.1, 3.15))
+    fig, axes = plt.subplots(1, 2, figsize=(7.1, 3.15), sharey=True)
     for ax, frame, title in zip(axes, matrices, titles):
         values = frame.to_numpy()
-        image = ax.imshow(values, vmin=0, vmax=0.75, cmap="YlGnBu")
-        annotate_heatmap(ax, values)
-        ax.set_xticks(range(3), ["E", "N", "C"])
-        ax.set_yticks(range(3), ["E", "N", "C"])
+        sns.heatmap(
+            values,
+            ax=ax,
+            annot=True,
+            fmt=".2f",
+            cmap="YlGnBu",
+            cbar=ax is axes[1],
+            cbar_kws={
+                "label": "Conditional proportion",
+                "fraction": 0.045,
+                "pad": 0.04,
+                "shrink": 0.90,
+            },
+            xticklabels=["E", "N", "C"],
+            yticklabels=["E", "N", "C"],
+            vmin=0,
+            vmax=0.75,
+            annot_kws={"fontsize": 7.2},
+        )
         ax.set_xlabel("Translated-language human label")
         ax.set_title(title)
+        ax.tick_params(axis="y", labelrotation=0)
     axes[0].set_ylabel("English reference label")
-    colorbar = fig.colorbar(image, ax=axes, fraction=0.03, pad=0.04)
-    colorbar.set_label("Conditional proportion")
-    fig.tight_layout(rect=(0, 0, 0.92, 1))
+    axes[1].set_ylabel("")
+    fig.tight_layout()
     fig.savefig(OUT / "updated_transition_matrices.png", bbox_inches="tight")
     plt.close(fig)
 

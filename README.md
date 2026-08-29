@@ -42,8 +42,19 @@ NLI10/
 │   ├── audit_tables/           # Detailed human agreement/drift tables
 │   └── model_predictions/      # Open-model predictions and evaluation summaries
 ├── analysis/
-│   └── regenerate_figures.py   # Recreates the released paper figures
+│   ├── prepare_annotations.py  # Builds the 10,000-row human table
+│   ├── analyze_human_annotations.py # Dual-reference human analysis
+│   ├── evaluate_nli_models.py  # Runs the four NLI checkpoints
+│   ├── aggregate_model_results.py # Summarizes model predictions
+│   ├── manuscript_tables.py    # Recreates reported numeric tables
+│   ├── regenerate_figures.py   # Recreates the released paper figures
+│   ├── preliminary_arabic_diagnostic.py # Appendix diagnostic figure
+│   └── reproduce_release.py    # Deterministic end-to-end entry point
+├── notebooks/
+│   └── model_evaluation_original.ipynb # Original four-model Colab workflow
 ├── figures/                    # Current study figures
+├── CODE_REPRODUCIBILITY.md
+├── AI_ASSISTANCE.md
 ├── DATA_CARD.md
 ├── CITATION.cff
 └── THIRD_PARTY_NOTICE.md
@@ -99,6 +110,22 @@ python -m pip install -r analysis/requirements.txt
 python analysis/regenerate_figures.py
 ```
 
+To reproduce the full deterministic processing, statistical-summary, and figure
+pipeline from the released human annotations and model predictions, run:
+
+```bash
+python analysis/reproduce_release.py
+```
+
+The code inventory, model-inference commands, exclusions, and output mapping are
+documented in [`CODE_REPRODUCIBILITY.md`](CODE_REPRODUCIBILITY.md).
+
+The original Colab notebook used for the four model runs is archived at
+[`notebooks/model_evaluation_original.ipynb`](notebooks/model_evaluation_original.ipynb),
+with cell outputs cleared but source code unchanged. The portable
+`analysis/evaluate_nli_models.py` script implements the same workflow against the
+repository directory structure.
+
 ## Interpreting the English-supervised baseline
 
 The DeBERTa checkpoint is [`MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli`](https://huggingface.co/MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli). It was fine-tuned on MultiNLI, FEVER-NLI, ANLI, LingNLI, and WANLI, which are also the five source resources represented in NLI10. It is therefore a source-dataset-matched zero-shot transfer baseline, not an independent control for the effect of multilingual training.
@@ -118,3 +145,10 @@ Use the native-English annotation as the semantic source control when asking whe
 ## Citation and release status
 
 Citation metadata is provided in `CITATION.cff`. This repository is initially private. Before making it public, confirm collaborator approval and the redistribution terms of every upstream source dataset; see `THIRD_PARTY_NOTICE.md`.
+
+## AI assistance
+
+AI assistants provided limited technical help with LaTeX table/figure formatting
+and with programming and debugging code for data processing. The authors reviewed
+and verified the resulting code, analyses, and manuscript changes. Full details
+are provided in [`AI_ASSISTANCE.md`](AI_ASSISTANCE.md).

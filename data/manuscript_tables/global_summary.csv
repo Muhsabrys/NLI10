@@ -1,0 +1,7 @@
+metric,count,rate
+translated_rows,8641.0,
+complete_nine_language_items,750.0,
+complete_nine_language_convergence,123.0,0.164
+valid_native_english_items,987.0,
+original_native_english_disagreement,365.0,0.3698074974670719
+mean_pairwise_human_agreement,,0.6237313922055254
